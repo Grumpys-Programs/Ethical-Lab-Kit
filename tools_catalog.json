@@ -1,0 +1,1338 @@
+{
+  "version": 1,
+  "categories": [
+    "Information Gathering",
+    "Vulnerability Analysis",
+    "Wireless Attacks",
+    "Web Applications",
+    "Sniffing & Spoofing",
+    "Exploitation Tools",
+    "Password Attacks",
+    "Post Exploitation",
+    "Forensics",
+    "Reporting",
+    "Social Engineering",
+    "Stress Testing",
+    "Reverse Engineering",
+    "Extra / GitHub Only"
+  ],
+  "tools": [
+    {
+      "id": "nmap",
+      "name": "Nmap",
+      "category": "Information Gathering",
+      "description": "Network discovery and port scanning",
+      "bins": [
+        "nmap"
+      ],
+      "methods": {
+        "apt": "nmap",
+        "pacman": "nmap",
+        "dnf": "nmap"
+      },
+      "skill": "beginner"
+    },
+    {
+      "id": "masscan",
+      "name": "Masscan",
+      "category": "Information Gathering",
+      "description": "Fast TCP port scanner",
+      "bins": [
+        "masscan"
+      ],
+      "methods": {
+        "apt": "masscan",
+        "pacman": "masscan",
+        "dnf": "masscan"
+      },
+      "skill": "beginner"
+    },
+    {
+      "id": "amass",
+      "name": "Amass",
+      "category": "Information Gathering",
+      "description": "Subdomain enumeration and OSINT",
+      "bins": [
+        "amass"
+      ],
+      "methods": {
+        "apt": "amass",
+        "pacman": "amass",
+        "go": "github.com/owasp-amass/amass/v4/...@master"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "subfinder",
+      "name": "Subfinder",
+      "category": "Information Gathering",
+      "description": "Passive subdomain discovery",
+      "bins": [
+        "subfinder"
+      ],
+      "methods": {
+        "apt": "subfinder",
+        "go": "github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest"
+      },
+      "skill": "beginner"
+    },
+    {
+      "id": "dnsenum",
+      "name": "dnsenum",
+      "category": "Information Gathering",
+      "description": "DNS enumeration",
+      "bins": [
+        "dnsenum"
+      ],
+      "methods": {
+        "apt": "dnsenum",
+        "pacman": "dnsenum"
+      },
+      "skill": "beginner"
+    },
+    {
+      "id": "dnsrecon",
+      "name": "DNSRecon",
+      "category": "Information Gathering",
+      "description": "DNS reconnaissance",
+      "bins": [
+        "dnsrecon"
+      ],
+      "methods": {
+        "apt": "dnsrecon",
+        "pacman": "dnsrecon"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "fierce",
+      "name": "Fierce",
+      "category": "Information Gathering",
+      "description": "DNS reconnaissance",
+      "bins": [
+        "fierce"
+      ],
+      "methods": {
+        "apt": "fierce"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "theharvester",
+      "name": "theHarvester",
+      "category": "Information Gathering",
+      "description": "Email and subdomain harvesting",
+      "bins": [
+        "theHarvester",
+        "theharvester"
+      ],
+      "methods": {
+        "apt": "theharvester",
+        "pacman": "theharvester"
+      },
+      "skill": "beginner"
+    },
+    {
+      "id": "recon-ng",
+      "name": "Recon-ng",
+      "category": "Information Gathering",
+      "description": "Web reconnaissance framework",
+      "bins": [
+        "recon-ng"
+      ],
+      "methods": {
+        "apt": "recon-ng",
+        "pacman": "recon-ng"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "enum4linux",
+      "name": "enum4linux-ng",
+      "category": "Information Gathering",
+      "description": "SMB/LDAP enumeration",
+      "bins": [
+        "enum4linux-ng",
+        "enum4linux"
+      ],
+      "methods": {
+        "apt": "enum4linux-ng",
+        "pip": "enum4linux-ng"
+      },
+      "skill": "beginner"
+    },
+    {
+      "id": "smbclient",
+      "name": "smbclient",
+      "category": "Information Gathering",
+      "description": "Samba SMB client",
+      "bins": [
+        "smbclient"
+      ],
+      "methods": {
+        "apt": "smbclient",
+        "pacman": "samba",
+        "dnf": "samba-client"
+      },
+      "skill": "beginner"
+    },
+    {
+      "id": "snmpcheck",
+      "name": "snmpcheck",
+      "category": "Information Gathering",
+      "description": "SNMP enumeration",
+      "bins": [
+        "snmpcheck"
+      ],
+      "methods": {
+        "apt": "snmpcheck"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "whatweb",
+      "name": "WhatWeb",
+      "category": "Information Gathering",
+      "description": "Web technology fingerprinting",
+      "bins": [
+        "whatweb"
+      ],
+      "methods": {
+        "apt": "whatweb",
+        "pacman": "whatweb"
+      },
+      "skill": "beginner"
+    },
+    {
+      "id": "wafw00f",
+      "name": "wafw00f",
+      "category": "Information Gathering",
+      "description": "WAF fingerprinting",
+      "bins": [
+        "wafw00f"
+      ],
+      "methods": {
+        "apt": "wafw00f",
+        "pip": "wafw00f"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "httpx",
+      "name": "httpx",
+      "category": "Information Gathering",
+      "description": "HTTP probing",
+      "bins": [
+        "httpx"
+      ],
+      "methods": {
+        "apt": "httpx-toolkit",
+        "go": "github.com/projectdiscovery/httpx/cmd/httpx@latest"
+      },
+      "skill": "beginner"
+    },
+    {
+      "id": "naabu",
+      "name": "naabu",
+      "category": "Information Gathering",
+      "description": "Fast port scanner",
+      "bins": [
+        "naabu"
+      ],
+      "methods": {
+        "go": "github.com/projectdiscovery/naabu/v2/cmd/naabu@latest"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "katana",
+      "name": "Katana",
+      "category": "Information Gathering",
+      "description": "Web crawler",
+      "bins": [
+        "katana"
+      ],
+      "methods": {
+        "go": "github.com/projectdiscovery/katana/cmd/katana@latest"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "nikto",
+      "name": "Nikto",
+      "category": "Vulnerability Analysis",
+      "description": "Web server scanner",
+      "bins": [
+        "nikto"
+      ],
+      "methods": {
+        "apt": "nikto",
+        "pacman": "nikto",
+        "git": {
+          "url": "https://github.com/sullo/nikto.git",
+          "dest": "nikto",
+          "link_bin": "program/nikto.pl",
+          "bin_name": "nikto",
+          "deps_apt": ["git", "perl", "libnet-ssleay-perl"],
+          "post_install": ["chmod", "+x", "program/nikto.pl"]
+        }
+      },
+      "skill": "beginner"
+    },
+    {
+      "id": "nuclei",
+      "name": "Nuclei",
+      "category": "Vulnerability Analysis",
+      "description": "Template-based vulnerability scanner",
+      "bins": [
+        "nuclei"
+      ],
+      "methods": {
+        "apt": "nuclei",
+        "go": "github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "openvas",
+      "name": "OpenVAS",
+      "category": "Vulnerability Analysis",
+      "description": "Vulnerability scanner (Greenbone)",
+      "bins": [
+        "gvm-cli"
+      ],
+      "methods": {
+        "apt": "gvm"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "lynis",
+      "name": "Lynis",
+      "category": "Vulnerability Analysis",
+      "description": "Security auditing for Unix systems",
+      "bins": [
+        "lynis"
+      ],
+      "methods": {
+        "apt": "lynis",
+        "pacman": "lynis",
+        "dnf": "lynis"
+      },
+      "skill": "beginner"
+    },
+    {
+      "id": "wpscan",
+      "name": "WPScan",
+      "category": "Vulnerability Analysis",
+      "description": "WordPress security scanner",
+      "bins": [
+        "wpscan"
+      ],
+      "methods": {
+        "apt": "wpscan",
+        "gem": "wpscan"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "legion",
+      "name": "Legion",
+      "category": "Vulnerability Analysis",
+      "description": "Semi-automated discovery and recon",
+      "bins": [
+        "legion"
+      ],
+      "methods": {
+        "apt": "legion"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "sqlmap",
+      "name": "SQLMap",
+      "category": "Web Applications",
+      "description": "Automatic SQL injection tool",
+      "bins": [
+        "sqlmap"
+      ],
+      "methods": {
+        "apt": "sqlmap",
+        "pacman": "sqlmap",
+        "pip": "sqlmap"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "burpsuite",
+      "name": "Burp Suite",
+      "category": "Web Applications",
+      "description": "Web security testing platform",
+      "bins": [
+        "burpsuite"
+      ],
+      "methods": {
+        "apt": "burpsuite"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "zaproxy",
+      "name": "OWASP ZAP",
+      "category": "Web Applications",
+      "description": "Web application proxy and scanner",
+      "bins": [
+        "zaproxy",
+        "zap.sh"
+      ],
+      "methods": {
+        "apt": "zaproxy",
+        "pacman": "zaproxy"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "dirb",
+      "name": "dirb",
+      "category": "Web Applications",
+      "description": "Web content scanner",
+      "bins": [
+        "dirb"
+      ],
+      "methods": {
+        "apt": "dirb",
+        "pacman": "dirb"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "gobuster",
+      "name": "Gobuster",
+      "category": "Web Applications",
+      "description": "Directory/DNS busting",
+      "bins": [
+        "gobuster"
+      ],
+      "methods": {
+        "apt": "gobuster",
+        "pacman": "gobuster",
+        "go": "github.com/OJ/gobuster/v3@latest"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "ffuf",
+      "name": "ffuf",
+      "category": "Web Applications",
+      "description": "Web fuzzer",
+      "bins": [
+        "ffuf"
+      ],
+      "methods": {
+        "apt": "ffuf",
+        "pacman": "ffuf",
+        "go": "github.com/ffuf/ffuf/v2@latest"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "feroxbuster",
+      "name": "Feroxbuster",
+      "category": "Web Applications",
+      "description": "Fast content discovery",
+      "bins": [
+        "feroxbuster"
+      ],
+      "methods": {
+        "apt": "feroxbuster",
+        "pacman": "feroxbuster"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "wfuzz",
+      "name": "Wfuzz",
+      "category": "Web Applications",
+      "description": "Web application fuzzer",
+      "bins": [
+        "wfuzz"
+      ],
+      "methods": {
+        "apt": "wfuzz",
+        "pip": "wfuzz"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "commix",
+      "name": "Commix",
+      "category": "Web Applications",
+      "description": "Command injection exploitation",
+      "bins": [
+        "commix"
+      ],
+      "methods": {
+        "apt": "commix",
+        "git": {
+          "url": "https://github.com/commixproject/commix.git",
+          "dest": "commix",
+          "link_bin": "commix.py"
+        }
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "dalfox",
+      "name": "Dalfox",
+      "category": "Web Applications",
+      "description": "XSS parameter analysis",
+      "bins": [
+        "dalfox"
+      ],
+      "methods": {
+        "go": "github.com/hahwul/dalfox/v2@latest"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "arjun",
+      "name": "Arjun",
+      "category": "Web Applications",
+      "description": "HTTP parameter discovery",
+      "bins": [
+        "arjun"
+      ],
+      "methods": {
+        "pip": "arjun"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "jwt-tool",
+      "name": "jwt_tool",
+      "category": "Web Applications",
+      "description": "JWT security testing",
+      "bins": [
+        "jwt_tool.py"
+      ],
+      "methods": {
+        "git": {
+          "url": "https://github.com/ticarpi/jwt_tool.git",
+          "dest": "jwt_tool",
+          "link_bin": "jwt_tool.py"
+        }
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "aircrack-ng",
+      "name": "Aircrack-ng",
+      "category": "Wireless Attacks",
+      "description": "Wi-Fi security auditing suite (airmon, airodump, aireplay, crack)",
+      "bins": [
+        "aircrack-ng",
+        "airodump-ng"
+      ],
+      "launch": {
+        "mode": "helper",
+        "helper": "aircrack-ng",
+        "terminal": true
+      },
+      "methods": {
+        "apt": "aircrack-ng",
+        "pacman": "aircrack-ng",
+        "dnf": "aircrack-ng"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "wifite",
+      "name": "Wifite",
+      "category": "Wireless Attacks",
+      "description": "Automated wireless auditor",
+      "bins": [
+        "wifite",
+        "wifite2"
+      ],
+      "methods": {
+        "apt": "wifite",
+        "git": {
+          "url": "https://github.com/kimocoder/wifite2.git",
+          "dest": "wifite2",
+          "link_bin": "Wifite.py"
+        }
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "reaver",
+      "name": "Reaver",
+      "category": "Wireless Attacks",
+      "description": "WPS brute force attack",
+      "bins": [
+        "reaver"
+      ],
+      "methods": {
+        "apt": "reaver",
+        "pacman": "reaver"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "kismet",
+      "name": "Kismet",
+      "category": "Wireless Attacks",
+      "description": "Wireless network detector",
+      "bins": [
+        "kismet"
+      ],
+      "methods": {
+        "apt": "kismet",
+        "pacman": "kismet"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "hcxtools",
+      "name": "hcxtools",
+      "category": "Wireless Attacks",
+      "description": "Wi-Fi capture tools for hashcat",
+      "bins": [
+        "hcxpcapngtool"
+      ],
+      "methods": {
+        "apt": "hcxtools",
+        "pacman": "hcxtools"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "wireshark",
+      "name": "Wireshark",
+      "category": "Sniffing & Spoofing",
+      "description": "Network protocol analyzer",
+      "bins": [
+        "wireshark",
+        "tshark"
+      ],
+      "methods": {
+        "apt": "wireshark",
+        "pacman": "wireshark-cli",
+        "dnf": "wireshark"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "tcpdump",
+      "name": "tcpdump",
+      "category": "Sniffing & Spoofing",
+      "description": "Packet capture",
+      "bins": [
+        "tcpdump"
+      ],
+      "methods": {
+        "apt": "tcpdump",
+        "pacman": "tcpdump",
+        "dnf": "tcpdump"
+      },
+      "skill": "beginner"
+    },
+    {
+      "id": "ettercap",
+      "name": "Ettercap",
+      "category": "Sniffing & Spoofing",
+      "description": "MITM suite for LAN",
+      "bins": [
+        "ettercap"
+      ],
+      "methods": {
+        "apt": "ettercap-text-only",
+        "pacman": "ettercap"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "bettercap",
+      "name": "Bettercap",
+      "category": "Sniffing & Spoofing",
+      "description": "Swiss army knife for network attacks",
+      "bins": [
+        "bettercap"
+      ],
+      "methods": {
+        "apt": "bettercap",
+        "pacman": "bettercap"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "responder",
+      "name": "Responder",
+      "category": "Sniffing & Spoofing",
+      "description": "LLMNR/NBT-NS/mDNS poisoner",
+      "bins": [
+        "Responder.py"
+      ],
+      "methods": {
+        "apt": "responder",
+        "git": {
+          "url": "https://github.com/lgandx/Responder.git",
+          "dest": "Responder",
+          "link_bin": "Responder.py"
+        }
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "mitmproxy",
+      "name": "mitmproxy",
+      "category": "Sniffing & Spoofing",
+      "description": "Interactive HTTPS proxy",
+      "bins": [
+        "mitmproxy",
+        "mitmdump"
+      ],
+      "methods": {
+        "apt": "mitmproxy",
+        "pip": "mitmproxy"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "sslstrip",
+      "name": "sslstrip",
+      "category": "Sniffing & Spoofing",
+      "description": "SSL stripping attack",
+      "bins": [
+        "sslstrip"
+      ],
+      "methods": {
+        "apt": "sslstrip"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "dsniff",
+      "name": "dsniff",
+      "category": "Sniffing & Spoofing",
+      "description": "Password sniffing and spoofing",
+      "bins": [
+        "arpspoof",
+        "dnsspoof"
+      ],
+      "methods": {
+        "apt": "dsniff",
+        "pacman": "dsniff"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "metasploit",
+      "name": "Metasploit Framework",
+      "category": "Exploitation Tools",
+      "description": "Exploitation and post-exploitation framework",
+      "bins": [
+        "msfconsole"
+      ],
+      "bin_paths": [
+        "/opt/metasploit-framework/bin/msfconsole",
+        "/usr/bin/msfconsole"
+      ],
+      "methods": {
+        "apt": "metasploit-framework",
+        "apt_distros": [
+          "kali",
+          "parrot"
+        ],
+        "script": {
+          "deps_apt": [
+            "curl",
+            "ca-certificates",
+            "gnupg",
+            "postgresql",
+            "libpq5"
+          ],
+          "shell": "curl -fsSL https://raw.githubusercontent.com/rapid7/metasploit-omnibus/master/config/templates/metasploit-framework-wrappers/msfupdate.erb -o /tmp/msfinstall && chmod 755 /tmp/msfinstall && /tmp/msfinstall",
+          "needs_root": true,
+          "link_metasploit": true,
+          "verify_paths": [
+            "/opt/metasploit-framework/bin/msfconsole",
+            "/usr/bin/msfconsole"
+          ]
+        }
+      },
+      "skill": "advanced"
+    },
+    {
+      "id": "searchsploit",
+      "name": "SearchSploit",
+      "category": "Exploitation Tools",
+      "description": "Exploit-DB archive search",
+      "bins": [
+        "searchsploit"
+      ],
+      "methods": {
+        "apt": "exploitdb",
+        "git": {
+          "url": "https://gitlab.com/exploit-database/exploitdb.git",
+          "dest": "exploitdb",
+          "link_bin": "searchsploit",
+          "bin_name": "searchsploit",
+          "deps_apt": ["git"],
+          "post_install": ["chmod", "+x", "searchsploit"]
+        }
+      },
+      "bin_paths": [
+        "/usr/bin/searchsploit",
+        "/usr/local/bin/searchsploit"
+      ],
+      "skill": "beginner"
+    },
+    {
+      "id": "set",
+      "name": "Social Engineer Toolkit",
+      "category": "Social Engineering",
+      "description": "Social engineering attacks",
+      "bins": [
+        "setoolkit"
+      ],
+      "methods": {
+        "apt": "set",
+        "git": {
+          "url": "https://github.com/trustedsec/social-engineer-toolkit.git",
+          "dest": "set",
+          "link_bin": "se-toolkit"
+        }
+      },
+      "skill": "advanced"
+    },
+    {
+      "id": "beef-xss",
+      "name": "BeEF",
+      "category": "Social Engineering",
+      "description": "Browser exploitation framework",
+      "bins": [
+        "beef-xss"
+      ],
+      "methods": {
+        "apt": "beef-xss"
+      },
+      "skill": "advanced"
+    },
+    {
+      "id": "gophish",
+      "name": "Gophish",
+      "category": "Social Engineering",
+      "description": "Phishing framework",
+      "bins": [
+        "gophish"
+      ],
+      "methods": {
+        "git": {
+          "url": "https://github.com/gophish/gophish.git",
+          "dest": "gophish"
+        }
+      },
+      "skill": "advanced"
+    },
+    {
+      "id": "hashcat",
+      "name": "Hashcat",
+      "category": "Password Attacks",
+      "description": "GPU password recovery",
+      "bins": [
+        "hashcat"
+      ],
+      "methods": {
+        "apt": "hashcat",
+        "pacman": "hashcat",
+        "dnf": "hashcat"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "john",
+      "name": "John the Ripper",
+      "category": "Password Attacks",
+      "description": "Password cracker",
+      "bins": [
+        "john"
+      ],
+      "methods": {
+        "apt": "john",
+        "pacman": "john",
+        "dnf": "john"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "hydra",
+      "name": "Hydra",
+      "category": "Password Attacks",
+      "description": "Online password brute force",
+      "bins": [
+        "hydra"
+      ],
+      "methods": {
+        "apt": "hydra",
+        "pacman": "hydra",
+        "dnf": "hydra"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "medusa",
+      "name": "Medusa",
+      "category": "Password Attacks",
+      "description": "Parallel login brute forcer",
+      "bins": [
+        "medusa"
+      ],
+      "methods": {
+        "apt": "medusa",
+        "pacman": "medusa"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "ncrack",
+      "name": "Ncrack",
+      "category": "Password Attacks",
+      "description": "Network authentication cracking",
+      "bins": [
+        "ncrack"
+      ],
+      "methods": {
+        "apt": "ncrack",
+        "pacman": "ncrack"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "crunch",
+      "name": "Crunch",
+      "category": "Password Attacks",
+      "description": "Wordlist generator",
+      "bins": [
+        "crunch"
+      ],
+      "methods": {
+        "apt": "crunch",
+        "pacman": "crunch"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "cewl",
+      "name": "CeWL",
+      "category": "Password Attacks",
+      "description": "Custom wordlist from websites",
+      "bins": [
+        "cewl"
+      ],
+      "methods": {
+        "apt": "cewl"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "crowbar",
+      "name": "Crowbar",
+      "category": "Password Attacks",
+      "description": "Brute force for RDP/VNC/SSH",
+      "bins": [
+        "crowbar"
+      ],
+      "methods": {
+        "apt": "crowbar",
+        "pip": "crowbar"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "impacket",
+      "name": "Impacket",
+      "category": "Post Exploitation",
+      "description": "Network protocol classes and scripts",
+      "bins": [
+        "secretsdump.py",
+        "psexec.py"
+      ],
+      "methods": {
+        "apt": "impacket-scripts",
+        "pip": "impacket"
+      },
+      "skill": "advanced"
+    },
+    {
+      "id": "crackmapexec",
+      "name": "NetExec (CrackMapExec)",
+      "category": "Post Exploitation",
+      "description": "AD/SMB/network exploitation",
+      "bins": [
+        "netexec",
+        "crackmapexec"
+      ],
+      "methods": {
+        "apt": "crackmapexec",
+        "pip": "crackmapexec"
+      },
+      "skill": "advanced"
+    },
+    {
+      "id": "bloodhound",
+      "name": "BloodHound",
+      "category": "Post Exploitation",
+      "description": "Active Directory attack path analysis",
+      "bins": [
+        "bloodhound"
+      ],
+      "methods": {
+        "apt": "bloodhound"
+      },
+      "skill": "advanced"
+    },
+    {
+      "id": "evil-winrm",
+      "name": "Evil-WinRM",
+      "category": "Post Exploitation",
+      "description": "WinRM shell",
+      "bins": [
+        "evil-winrm"
+      ],
+      "methods": {
+        "apt": "evil-winrm",
+        "gem": "evil-winrm"
+      },
+      "skill": "advanced"
+    },
+    {
+      "id": "chisel",
+      "name": "Chisel",
+      "category": "Post Exploitation",
+      "description": "Fast TCP/UDP tunnel",
+      "bins": [
+        "chisel"
+      ],
+      "methods": {
+        "go": "github.com/jpillora/chisel@latest"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "proxychains",
+      "name": "Proxychains-ng",
+      "category": "Post Exploitation",
+      "description": "Force connections through proxy",
+      "bins": [
+        "proxychains4",
+        "proxychains"
+      ],
+      "methods": {
+        "apt": "proxychains4",
+        "pacman": "proxychains-ng"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "linpeas",
+      "name": "LinPEAS",
+      "category": "Post Exploitation",
+      "description": "Linux privilege escalation enum",
+      "bins": [
+        "linpeas.sh"
+      ],
+      "methods": {
+        "git": {
+          "url": "https://github.com/peass-ng/PEASS-ng.git",
+          "dest": "PEASS-ng",
+          "link_bin": "linPEAS/linpeas.sh"
+        }
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "volatility3",
+      "name": "Volatility 3",
+      "category": "Forensics",
+      "description": "Memory forensics framework",
+      "bins": [
+        "vol"
+      ],
+      "methods": {
+        "apt": "volatility3",
+        "pip": "volatility3"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "binwalk",
+      "name": "Binwalk",
+      "category": "Forensics",
+      "description": "Firmware analysis tool",
+      "bins": [
+        "binwalk"
+      ],
+      "methods": {
+        "apt": "binwalk",
+        "pacman": "binwalk",
+        "pip": "binwalk"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "foremost",
+      "name": "Foremost",
+      "category": "Forensics",
+      "description": "File carving",
+      "bins": [
+        "foremost"
+      ],
+      "methods": {
+        "apt": "foremost",
+        "pacman": "foremost"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "steghide",
+      "name": "Steghide",
+      "category": "Forensics",
+      "description": "Steganography tool",
+      "bins": [
+        "steghide"
+      ],
+      "methods": {
+        "apt": "steghide",
+        "pacman": "steghide"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "exiftool",
+      "name": "ExifTool",
+      "category": "Forensics",
+      "description": "Metadata reader/writer",
+      "bins": [
+        "exiftool"
+      ],
+      "methods": {
+        "apt": "libimage-exiftool-perl",
+        "pacman": "perl-image-exiftool"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "radare2",
+      "name": "Radare2",
+      "category": "Reverse Engineering",
+      "description": "Reverse engineering framework",
+      "bins": [
+        "r2",
+        "radare2"
+      ],
+      "methods": {
+        "apt": "radare2",
+        "pacman": "radare2"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "category": "Reverse Engineering",
+      "description": "Software reverse engineering suite",
+      "bins": [
+        "ghidraRun"
+      ],
+      "methods": {
+        "apt": "ghidra"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "gdb",
+      "name": "GDB",
+      "category": "Reverse Engineering",
+      "description": "GNU debugger",
+      "bins": [
+        "gdb"
+      ],
+      "methods": {
+        "apt": "gdb",
+        "pacman": "gdb",
+        "dnf": "gdb"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "slowhttptest",
+      "name": "slowhttptest",
+      "category": "Stress Testing",
+      "description": "Application layer DoS simulation",
+      "bins": [
+        "slowhttptest"
+      ],
+      "methods": {
+        "apt": "slowhttptest",
+        "pacman": "slowhttptest"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "hping3",
+      "name": "hping3",
+      "category": "Stress Testing",
+      "description": "TCP/IP packet assembler/analyzer",
+      "bins": [
+        "hping3"
+      ],
+      "methods": {
+        "apt": "hping3",
+        "pacman": "hping"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "dradis",
+      "name": "Dradis",
+      "category": "Reporting",
+      "description": "Collaborative reporting",
+      "bins": [
+        "dradis"
+      ],
+      "methods": {
+        "apt": "dradis"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "faraday",
+      "name": "Faraday",
+      "category": "Reporting",
+      "description": "Collaborative penetration test IDE",
+      "bins": [
+        "faraday"
+      ],
+      "methods": {
+        "apt": "faraday",
+        "pip": "faraday-cli"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "testssl",
+      "name": "testssl.sh",
+      "category": "Vulnerability Analysis",
+      "description": "TLS/SSL configuration test",
+      "bins": [
+        "testssl.sh"
+      ],
+      "methods": {
+        "apt": "testssl.sh",
+        "git": {
+          "url": "https://github.com/drwetter/testssl.sh.git",
+          "dest": "testssl.sh",
+          "link_bin": "testssl.sh"
+        }
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "rustscan",
+      "name": "RustScan",
+      "category": "Information Gathering",
+      "description": "Fast port scan then nmap",
+      "bins": [
+        "rustscan"
+      ],
+      "methods": {
+        "apt": "rustscan",
+        "pacman": "rustscan"
+      },
+      "skill": "intermediate"
+    },
+    {
+      "id": "netexec",
+      "name": "NetExec",
+      "category": "Post Exploitation",
+      "description": "Network service exploitation (CME successor)",
+      "bins": [
+        "nxc",
+        "netexec"
+      ],
+      "methods": {
+        "pip": "git+https://github.com/Pennyw0rth/NetExec.git"
+      },
+      "skill": "advanced"
+    },
+    {
+      "id": "kerbrute",
+      "name": "Kerbrute",
+      "category": "Post Exploitation",
+      "description": "Kerberos brute force and user enum",
+      "bins": [
+        "kerbrute"
+      ],
+      "methods": {
+        "go": "github.com/ropnop/kerbrute@latest"
+      },
+      "skill": "advanced"
+    },
+    {
+      "id": "certipy",
+      "name": "Certipy",
+      "category": "Post Exploitation",
+      "description": "Active Directory Certificate Services abuse",
+      "bins": [
+        "certipy"
+      ],
+      "methods": {
+        "pip": "certipy-ad"
+      },
+      "skill": "advanced"
+    },
+    {
+      "id": "evilginx2",
+      "name": "Evilginx2",
+      "category": "Social Engineering",
+      "description": "Phishing mitm framework",
+      "bins": [
+        "evilginx"
+      ],
+      "methods": {
+        "go": "github.com/kgretzky/evilginx2@latest"
+      },
+      "skill": "advanced"
+    },
+    {
+      "id": "sliver",
+      "name": "Sliver",
+      "category": "Post Exploitation",
+      "description": "C2 framework",
+      "bins": [
+        "sliver-client",
+        "sliver-server"
+      ],
+      "methods": {
+        "git": {
+          "url": "https://github.com/BishopFox/sliver.git",
+          "dest": "sliver"
+        }
+      },
+      "skill": "advanced"
+    },
+    {
+      "id": "pwntools",
+      "name": "Pwntools",
+      "category": "Exploitation Tools",
+      "description": "CTF framework and exploit dev library",
+      "bins": [],
+      "methods": {
+        "pip": "pwntools",
+        "apt": "python3-pwntools"
+      },
+      "skill": "intermediate"
+    }
+  ]
+}

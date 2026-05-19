@@ -1,0 +1,261 @@
+{
+  "overview_title": "Pentesting in 5 minutes",
+  "overview": [
+    "Penetration testing (pentesting) means finding security weaknesses on a system you are ALLOWED to test — your own lab, a practice VM, or a client contract.",
+    "Typical phases: (1) Reconnaissance — learn what exists. (2) Scanning — find open services. (3) Vulnerability analysis — spot misconfigurations. (4) Exploitation — only in authorized labs. (5) Reporting — document findings.",
+    "You do not need every tool on day one. Start with nmap and one web scanner, use the command helpers, and practice only on targets you own.",
+    "Legal practice targets: DVWA or Metasploitable in a local VM; guided platforms like TryHackMe or Hack The Box Academy (follow their rules). Never scan random websites or Wi‑Fi you do not own."
+  ],
+  "sensitive_categories": [
+    "Wireless Attacks",
+    "Exploitation Tools",
+    "Password Attacks",
+    "Social Engineering",
+    "Post Exploitation",
+    "Sniffing & Spoofing",
+    "Stress Testing"
+  ],
+  "starter_install": ["nmap", "whatweb", "nikto", "tcpdump", "searchsploit"],
+  "ui": {
+    "quick_start": [
+      "Stay legal: only scan or test computers and networks you own, or where you have written permission.",
+      "Open the Learn tab → click Continue learning. Module 1 explains labs and your first scan.",
+      "Click Install starter pack (top bar or Home) to add nmap, whatweb, nikto, tcpdump, and searchsploit.",
+      "On Tools: pick a tool with a ✓, read Details on the right, then Launch — the helper explains each command.",
+      "Finish each lesson with Mark complete, pass the module quiz, and watch your progress grow on Home."
+    ],
+    "how_to_use": {
+      "Home tab": [
+        "Shows your progress and one suggested next step.",
+        "Use Quick actions to jump straight to learning or installing."
+      ],
+      "Learn tab": [
+        "Work through modules in order; locked modules unlock after the previous quiz.",
+        "Lesson buttons install tools, open helpers, or run practice labs.",
+        "Checklists save locally; Mark complete updates your course progress."
+      ],
+      "Tools tab": [
+        "Search by name; filter categories on the left.",
+        "Beginner mode shows only starter-friendly tools.",
+        "Installed tools shows only what is ready to launch.",
+        "Practice exercise appears for tools with a guided lab write-up."
+      ],
+      "Command helpers": [
+        "Most CLI tools open a menu of safe example commands.",
+        "You approve each command before it runs — good for learning.",
+        "On FydeOS you may need to paste the command into the Linux terminal."
+      ]
+    },
+    "button_tips": {
+      "start_here": "Replay the welcome tips and starter-pack install.",
+      "starter_pack": "Installs five beginner tools (nmap, whatweb, nikto, tcpdump, searchsploit).",
+      "learning_paths": "Suggested order of tools for self-study outside the course.",
+      "installed_tools": "Toggle the Tools list to show only tools already on your system.",
+      "beginner_mode": "Hides advanced tools (exploits, Wi‑Fi attacks) until you turn this off.",
+      "install_selected": "Install the highlighted tools in the list.",
+      "launch": "Open the guided helper or app for one installed tool.",
+      "continue_learning": "Jump to your next unfinished lesson in the course.",
+      "mark_complete": "Save lesson progress and update module percentage."
+    },
+    "tools_detail_placeholder": "Select a tool on the left.\n\nYou will see:\n  • What the tool does (beginner notes when available)\n  • Whether it is installed\n  • How to install it on your system\n\nTip: Turn on Beginner mode if the full list feels overwhelming.",
+    "learn_intro": "1) Select a module (left) → 2) Select a lesson → 3) Read and use the buttons under the text → 4) Mark complete → 5) Take the module quiz."
+  },
+  "learning_paths": [
+    {
+      "id": "network-basics",
+      "title": "Learn networking & recon",
+      "summary": "Understand your network before attacking anything.",
+      "steps": [
+        {"tool": "nmap", "why": "Discover hosts and open ports on YOUR lab network (e.g. 192.168.1.0/24)."},
+        {"tool": "tcpdump", "why": "See raw packets — helps demystify what scanners are doing."},
+        {"tool": "whatweb", "why": "Fingerprint websites (technologies in use)."}
+      ]
+    },
+    {
+      "id": "web-basics",
+      "title": "Web testing basics",
+      "summary": "Safe first steps on web apps you host locally.",
+      "steps": [
+        {"tool": "whatweb", "why": "Identify CMS, frameworks, and server software."},
+        {"tool": "nikto", "why": "Run a simple web server scan on http://127.0.0.1 or your DVWA VM."},
+        {"tool": "sqlmap", "why": "Learn SQL injection concepts — only on deliberate lab apps like DVWA."}
+      ]
+    },
+    {
+      "id": "password-concepts",
+      "title": "Password & hash concepts",
+      "summary": "Offline cracking vs online guessing — lab hashes only.",
+      "steps": [
+        {"tool": "john", "why": "Crack example hashes from CTF writeups or lab files."},
+        {"tool": "hashcat", "why": "GPU cracking — use sample hashes, not real user data."}
+      ]
+    }
+  ],
+  "glossary": {
+    "port": "A numbered door on a computer where a service listens (e.g. 80 = web, 22 = SSH).",
+    "scan": "Sending packets or requests to discover hosts, ports, or vulnerabilities.",
+    "exploit": "Code or technique that takes advantage of a vulnerability — use only with permission.",
+    "payload": "Data delivered after exploitation (e.g. a reverse shell).",
+    "hash": "One-way scrambled form of a password — crackers try to recover the original.",
+    "wordlist": "Text file of passwords or paths fed into brute-force tools.",
+    "BSSID": "MAC address of a Wi‑Fi access point.",
+    "handshake": "Wi‑Fi exchange captured to attempt offline WPA password cracking.",
+    "SQL injection": "Sending database commands through a vulnerable web input.",
+    "MITM": "Man-in-the-middle — attacker relays traffic between victim and network.",
+    "reverse shell": "Connection from a target machine back to your listener.",
+    "CVE": "Public identifier for a known vulnerability.",
+    "recon": "Reconnaissance — gathering information before deeper testing."
+  },
+  "exercises": {
+    "nmap": {
+      "title": "Find your router",
+      "steps": [
+        "Open the nmap command helper (Launch tool).",
+        "Choose 'Ping sweep' and use your home network, e.g. 192.168.1.0/24 (adjust if your LAN differs).",
+        "Run the command. You should see a list of hosts that replied."
+      ],
+      "success": "At least one host appears (often your router at .1)."
+    },
+    "whatweb": {
+      "title": "Fingerprint a site you own",
+      "steps": [
+        "Pick a URL you control or http://127.0.0.1 if you run a local web server.",
+        "In the helper, run whatweb against that URL.",
+        "Read which technologies were detected."
+      ],
+      "success": "Output lists server/CMS/framework names without errors."
+    },
+    "sqlmap": {
+      "title": "SQLMap on a lab app only",
+      "steps": [
+        "Install DVWA or use a course lab URL — never random internet sites.",
+        "Open the SQLMap starter helper → 'Test URL for SQL injection'.",
+        "Use your lab URL with a parameter, e.g. http://127.0.0.1/dvwa/vulnerabilities/sqli/?id=1&Submit=Submit"
+      ],
+      "success": "sqlmap runs with --batch and reports whether the parameter looks injectable."
+    },
+    "nikto": {
+      "title": "Nikto on a lab web server",
+      "steps": [
+        "Install nikto if needed.",
+        "Launch the helper and scan http://127.0.0.1 or your DVWA URL.",
+        "Confirm Nikto prints scan lines (OSVDB or server headers)."
+      ],
+      "success": "Output mentions Nikto and a target host."
+    },
+    "john": {
+      "title": "John on a sample hash",
+      "steps": [
+        "Create or download a CTF practice hash file.",
+        "Run john with --help, then against the hash with a small wordlist.",
+        "Never use real breach dumps."
+      ],
+      "success": "John loads the hash file and runs a session."
+    },
+    "hashcat": {
+      "title": "Hashcat basics",
+      "steps": [
+        "Run hashcat --help.",
+        "Try a documented example hash in a file with a tiny wordlist.",
+        "Use lab hashes only."
+      ],
+      "success": "Hashcat starts and reports hash mode or status."
+    }
+  },
+  "tool_tips": {
+    "nmap": {
+      "what": "Maps networks: which hosts are up and which ports/services they expose.",
+      "when": "First step on almost every internal or external pentest.",
+      "helper_tip": "Start with -sn (ping scan) on 127.0.0.1, then try your home LAN only if you own that network.",
+      "prerequisites": ["Know your target IP range is authorized", "Basic idea of IP addresses"],
+      "fydeos": "Works in the Linux container for scanning your LAN; some scan types need raw sockets (may need sudo)."
+    },
+    "masscan": {
+      "what": "Extremely fast port scanner for large networks.",
+      "when": "When you need to scan many IPs quickly (authorized ranges only).",
+      "prerequisites": ["Understand nmap basics first"]
+    },
+    "sqlmap": {
+      "what": "Automates detection and exploitation of SQL injection flaws.",
+      "when": "Testing web apps in a lab where SQLi is intentionally present.",
+      "prerequisites": ["A legal target URL with parameters", "Never use on sites without permission"]
+    },
+    "metasploit": {
+      "what": "Framework for developing and running exploits and post-exploitation modules.",
+      "when": "After recon, on dedicated lab VMs — not your first-day tool.",
+      "prerequisites": ["Comfort with Linux CLI", "Running msfdb / database setup", "Explicit lab permission"]
+    },
+    "aircrack-ng": {
+      "what": "Suite for Wi‑Fi monitoring, capture, and cracking WPA handshakes.",
+      "when": "Only on your own access point or written authorization.",
+      "prerequisites": ["Compatible wireless adapter", "Monitor mode"],
+      "fydeos": "Wi‑Fi monitor mode usually does NOT work inside FydeOS/Crostini — use a Kali USB boot or external adapter on a full Linux install."
+    },
+    "hydra": {
+      "what": "Online password guessing against services (SSH, FTP, web forms, etc.).",
+      "when": "Authorized brute-force exercises in a lab.",
+      "prerequisites": ["A wordlist", "A single target you own", "Rate limits — go slow"]
+    },
+    "tcpdump": {
+      "what": "Captures network packets so you can see what is really sent on the wire.",
+      "when": "While learning networking or verifying what a scanner did.",
+      "helper_tip": "Start with: sudo tcpdump -i any -c 20 (stops after 20 packets). Use only on networks you own."
+    },
+    "searchsploit": {
+      "what": "Searches a local copy of public exploit write-ups (Exploit-DB).",
+      "when": "Researching a CVE in a lab — not for attacking random sites.",
+      "helper_tip": "Try: searchsploit apache — read descriptions; run exploits only in VMs you control."
+    },
+    "whatweb": {
+      "what": "Identifies web technologies (CMS, server, frameworks).",
+      "when": "Before deeper web testing on a site you are allowed to test.",
+      "helper_tip": "Use http://127.0.0.1 or a VM URL you control — one URL is enough to learn."
+    },
+    "nikto": {
+      "what": "Scans web servers for misconfigurations and known issues.",
+      "when": "Authorized web assessments on lab apps.",
+      "helper_tip": "Very noisy — lab targets only. Read server version lines first in the output."
+    },
+    "john": {
+      "what": "Offline password hash cracker.",
+      "when": "CTF hashes or lab hash files only.",
+      "helper_tip": "Use --help and a tiny wordlist; never real user password dumps."
+    },
+    "hashcat": {
+      "what": "Fast hash cracker (GPU when available).",
+      "when": "Lab hash files with correct -m mode.",
+      "helper_tip": "Find the hash mode (-m) on hashcat's wiki — wrong mode = instant fail."
+    },
+    "wireshark": {
+      "what": "Graphical packet analyzer — inspect network traffic in detail.",
+      "when": "Learning protocols or investigating what a tool sent on the wire.",
+      "prerequisites": ["Basic networking vocabulary (IP, TCP, DNS)"]
+    },
+    "burpsuite": {
+      "what": "Intercept and modify web requests between browser and server.",
+      "when": "Manual web app testing after you understand HTTP basics.",
+      "prerequisites": ["Configure browser proxy", "Practice on OWASP Juice Shop or DVWA locally"]
+    }
+  },
+  "workflow_meta": {
+    "nmap": {
+      "Ping sweep (discover hosts)": {
+        "explain": "Sends ping probes to find which addresses on the network are alive.",
+        "expect": "Lines like 'Host is up' with IP addresses.",
+        "requires": []
+      },
+      "Service version scan": {
+        "explain": "Probes open ports and tries to learn service names and versions.",
+        "expect": "PORT, STATE, SERVICE columns; version hints when available.",
+        "requires": ["A specific target IP you are allowed to scan"]
+      }
+    },
+    "sqlmap": {
+      "Test URL for SQL injection": {
+        "explain": "Sends crafted inputs to see if the site talks to a database unsafely.",
+        "expect": "sqlmap reports parameters and whether injection looks possible.",
+        "requires": ["Lab web app URL only — not production sites"]
+      }
+    }
+  }
+}

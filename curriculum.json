@@ -1,0 +1,202 @@
+{
+  "title": "Ethical Lab Kit",
+  "subtitle": "A safe, local-first introduction to ethical security testing",
+  "modules": [
+    {
+      "id": "ethics-lab",
+      "title": "Module 1 — Ethics & your lab",
+      "summary": "Understand the rules, set up practice targets, and run your first harmless scan.",
+      "lessons": [
+        {
+          "id": "what-is-pentest",
+          "title": "What is pentesting?",
+          "lesson_file": "what-is-pentest.md",
+          "tools": []
+        },
+        {
+          "id": "building-a-lab",
+          "title": "Building a safe lab",
+          "lesson_file": "building-a-lab.md",
+          "install_starter": true,
+          "tools": ["nmap", "whatweb", "nikto", "tcpdump", "searchsploit"]
+        },
+        {
+          "id": "first-scan",
+          "title": "Your first scan (localhost)",
+          "lesson_file": "first-scan.md",
+          "tools": ["nmap"],
+          "lab_tool": "nmap",
+          "lab": {
+            "success_patterns": ["Host is up", "127.0.0.1"],
+            "hint": "In the nmap helper, run a ping sweep or: nmap -sn 127.0.0.1"
+          }
+        }
+      ],
+      "quiz": {
+        "title": "Module 1 review",
+        "questions": [
+          {
+            "prompt": "When is it legal to run a port scan?",
+            "choices": [
+              "On any public website to practice",
+              "Only on systems you own or have written permission to test",
+              "Whenever the scan is 'passive'"
+            ],
+            "answer": 1
+          },
+          {
+            "prompt": "A good first practice target on your own machine is:",
+            "choices": ["127.0.0.1 (localhost)", "Your bank's website", "Random Wi‑Fi networks"],
+            "answer": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "network-web-recon",
+      "title": "Module 2 — Network & web recon",
+      "summary": "Discover hosts on your LAN and fingerprint web servers you control.",
+      "requires_module": "ethics-lab",
+      "lessons": [
+        {
+          "id": "ips-and-ports",
+          "title": "IPs, ports, and services",
+          "lesson_file": "ips-and-ports.md",
+          "tools": []
+        },
+        {
+          "id": "nmap-lan-discovery",
+          "title": "Discover devices on your network",
+          "lesson_file": "nmap-lan-discovery.md",
+          "tools": ["nmap"],
+          "lab_tool": "nmap",
+          "lab": {
+            "success_patterns": ["Host is up", "Nmap done"],
+            "hint": "Use your home CIDR in the helper, e.g. 192.168.1.0/24 — only on networks you own."
+          }
+        },
+        {
+          "id": "whatweb-intro",
+          "title": "Fingerprint a website",
+          "lesson_file": "whatweb-intro.md",
+          "tools": ["whatweb"],
+          "lab_tool": "whatweb",
+          "lab": {
+            "success_patterns": ["http", "HTTPServer", "nginx", "Apache", "WordPress", "127.0.0.1"],
+            "hint": "Target http://127.0.0.1 or a VM you control — never random sites."
+          }
+        },
+        {
+          "id": "nikto-intro",
+          "title": "Basic web server scan",
+          "lesson_file": "nikto-intro.md",
+          "tools": ["nikto"],
+          "lab_tool": "nikto",
+          "lab": {
+            "success_patterns": ["Nikto", "Target IP", "OSVDB", "127.0.0.1"],
+            "hint": "Nikto is noisy — use only on local/lab URLs."
+          }
+        },
+        {
+          "id": "keep-learning",
+          "title": "Where to go next",
+          "lesson_file": "keep-learning.md",
+          "tools": []
+        }
+      ],
+      "quiz": {
+        "title": "Module 2 review",
+        "questions": [
+          {
+            "prompt": "Port 443 usually means:",
+            "choices": ["SSH", "HTTPS (web over TLS)", "Email (SMTP)"],
+            "answer": 1
+          },
+          {
+            "prompt": "nmap -sn is mainly used to:",
+            "choices": [
+              "Crack passwords",
+              "Find which hosts are online without a full port scan",
+              "Exploit SQL injection"
+            ],
+            "answer": 1
+          },
+          {
+            "prompt": "Before running Nikto or WhatWeb you should:",
+            "choices": [
+              "Have permission to test the target URL",
+              "Disable your firewall only",
+              "Scan the whole internet for practice"
+            ],
+            "answer": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "password-concepts",
+      "title": "Module 3 — Password & hash concepts",
+      "summary": "Learn offline cracking vs online guessing — lab data only.",
+      "requires_module": "network-web-recon",
+      "lessons": [
+        {
+          "id": "password-basics",
+          "title": "Passwords vs hashes",
+          "lesson_file": "password-basics.md",
+          "tools": []
+        },
+        {
+          "id": "john-intro",
+          "title": "Cracking with John the Ripper",
+          "lesson_file": "john-intro.md",
+          "tools": ["john"],
+          "lab_tool": "john",
+          "lab": {
+            "success_patterns": ["password hash", "Loaded", "john", "session"],
+            "hint": "Use a sample hash file from a CTF or lab — never real user databases."
+          }
+        },
+        {
+          "id": "hashcat-intro",
+          "title": "GPU cracking with Hashcat",
+          "lesson_file": "hashcat-intro.md",
+          "tools": ["hashcat"],
+          "lab_tool": "hashcat",
+          "lab": {
+            "success_patterns": ["hashcat", "Status", "Recovered", "Hash.Mode"],
+            "hint": "Start with --help or a tiny example hash from hashcat wiki."
+          }
+        },
+        {
+          "id": "password-ethics",
+          "title": "Ethics of password attacks",
+          "lesson_file": "password-ethics.md",
+          "tools": []
+        }
+      ],
+      "quiz": {
+        "title": "Module 3 review",
+        "questions": [
+          {
+            "prompt": "Offline password cracking means:",
+            "choices": [
+              "Guessing live login forms on a website",
+              "Working on stolen hash files without contacting the login service",
+              "Disconnecting the target from the internet"
+            ],
+            "answer": 1
+          },
+          {
+            "prompt": "A wordlist is:",
+            "choices": [
+              "A list of possible passwords to try",
+              "A type of malware",
+              "The same as a port scan"
+            ],
+            "answer": 0
+          }
+        ]
+      }
+    }
+  ]
+}

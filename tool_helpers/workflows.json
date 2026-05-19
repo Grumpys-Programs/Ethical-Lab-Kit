@@ -1,0 +1,427 @@
+{
+  "nmap": {
+    "workflows": [
+      {
+        "label": "Ping sweep (discover hosts)",
+        "template": "{bin} -sn {target}",
+        "vars": [
+          {
+            "key": "target",
+            "label": "Network/CIDR",
+            "default": "192.168.1.0/24"
+          }
+        ],
+        "explain": "Sends ping probes to find which addresses on the network are alive.",
+        "expect": "Lines like 'Host is up' with IP addresses."
+      },
+      {
+        "label": "Service version scan",
+        "template": "{bin} -sV {target}",
+        "vars": [
+          {
+            "key": "target",
+            "label": "Target IP/host",
+            "default": "192.168.1.1"
+          }
+        ],
+        "explain": "Probes open ports and detects service names and versions.",
+        "expect": "PORT, STATE, SERVICE columns in the output."
+      },
+      {
+        "label": "Quick top 100 ports",
+        "template": "{bin} --top-ports 100 {target}",
+        "vars": [
+          {
+            "key": "target",
+            "label": "Target IP/host",
+            "default": "192.168.1.1"
+          }
+        ]
+      }
+    ]
+  },
+  "masscan": {
+    "workflows": [
+      {
+        "label": "Fast port scan",
+        "template": "{bin} -p1-65535 {target} --rate {rate}",
+        "vars": [
+          {
+            "key": "target",
+            "label": "Target IP",
+            "default": "10.0.0.1"
+          },
+          {
+            "key": "rate",
+            "label": "Packets/sec",
+            "default": "1000"
+          }
+        ]
+      }
+    ]
+  },
+  "hydra": {
+    "workflows": [
+      {
+        "label": "SSH brute force",
+        "template": "{bin} -l {user} -P {wordlist} ssh://{target}",
+        "vars": [
+          {
+            "key": "user",
+            "label": "Username",
+            "default": "root"
+          },
+          {
+            "key": "wordlist",
+            "label": "Password wordlist",
+            "default": "/usr/share/wordlists/rockyou.txt"
+          },
+          {
+            "key": "target",
+            "label": "Target IP",
+            "default": "192.168.1.1"
+          }
+        ]
+      }
+    ]
+  },
+  "gobuster": {
+    "workflows": [
+      {
+        "label": "Directory busting",
+        "template": "{bin} dir -u {url} -w {wordlist}",
+        "vars": [
+          {
+            "key": "url",
+            "label": "Target URL",
+            "default": "http://target/"
+          },
+          {
+            "key": "wordlist",
+            "label": "Wordlist",
+            "default": "/usr/share/wordlists/dirb/common.txt"
+          }
+        ]
+      }
+    ]
+  },
+  "nikto": {
+    "workflows": [
+      {
+        "label": "Scan web server",
+        "template": "{bin} -h {host}",
+        "vars": [
+          {
+            "key": "host",
+            "label": "Target host/IP",
+            "default": "192.168.1.1"
+          }
+        ]
+      }
+    ]
+  },
+  "sqlmap": {
+    "workflows": [
+      {
+        "label": "Test URL for SQLi",
+        "template": "{bin} -u {url} --batch",
+        "vars": [
+          {
+            "key": "url",
+            "label": "URL with parameter",
+            "default": "http://target/page?id=1"
+          }
+        ]
+      }
+    ]
+  },
+  "hashcat": {
+    "workflows": [
+      {
+        "label": "Crack hashes from file",
+        "template": "{bin} -m {mode} -a 0 {hashfile} {wordlist}",
+        "vars": [
+          {
+            "key": "mode",
+            "label": "Hash mode (-m)",
+            "default": "0"
+          },
+          {
+            "key": "hashfile",
+            "label": "Hash file",
+            "default": "hashes.txt"
+          },
+          {
+            "key": "wordlist",
+            "label": "Wordlist",
+            "default": "/usr/share/wordlists/rockyou.txt"
+          }
+        ]
+      }
+    ]
+  },
+  "john": {
+    "workflows": [
+      {
+        "label": "Crack password file",
+        "template": "{bin} --wordlist={wordlist} {hashfile}",
+        "vars": [
+          {
+            "key": "wordlist",
+            "label": "Wordlist",
+            "default": "/usr/share/wordlists/rockyou.txt"
+          },
+          {
+            "key": "hashfile",
+            "label": "Hash file",
+            "default": "hashes.txt"
+          }
+        ]
+      }
+    ]
+  },
+  "tcpdump": {
+    "workflows": [
+      {
+        "label": "Capture on interface",
+        "template": "sudo {bin} -i {iface} -w {output}",
+        "vars": [
+          {
+            "key": "iface",
+            "label": "Interface",
+            "default": "eth0"
+          },
+          {
+            "key": "output",
+            "label": "Output .pcap",
+            "default": "capture.pcap"
+          }
+        ]
+      }
+    ]
+  },
+  "subfinder": {
+    "workflows": [
+      {
+        "label": "Find subdomains",
+        "template": "{bin} -d {domain}",
+        "vars": [
+          {
+            "key": "domain",
+            "label": "Domain",
+            "default": "example.com"
+          }
+        ]
+      }
+    ]
+  },
+  "nuclei": {
+    "workflows": [
+      {
+        "label": "Scan target URLs",
+        "template": "{bin} -u {url}",
+        "vars": [
+          {
+            "key": "url",
+            "label": "URL",
+            "default": "https://target"
+          }
+        ]
+      }
+    ]
+  },
+  "ffuf": {
+    "workflows": [
+      {
+        "label": "Directory fuzz",
+        "template": "{bin} -u {url}/FUZZ -w {wordlist}",
+        "vars": [
+          {
+            "key": "url",
+            "label": "Base URL (no trailing path)",
+            "default": "http://target"
+          },
+          {
+            "key": "wordlist",
+            "label": "Wordlist",
+            "default": "/usr/share/wordlists/dirb/common.txt"
+          }
+        ]
+      }
+    ]
+  },
+  "wpscan": {
+    "workflows": [
+      {
+        "label": "Scan WordPress site",
+        "template": "{bin} --url {url}",
+        "vars": [
+          {
+            "key": "url",
+            "label": "Site URL",
+            "default": "http://target/"
+          }
+        ]
+      }
+    ]
+  },
+  "enum4linux": {
+    "workflows": [
+      {
+        "label": "Basic SMB enum",
+        "template": "{bin} -a {target}",
+        "vars": [
+          {
+            "key": "target",
+            "label": "Target IP",
+            "default": "192.168.1.1"
+          }
+        ]
+      }
+    ]
+  },
+  "rustscan": {
+    "workflows": [
+      {
+        "label": "Fast scan + nmap",
+        "template": "{bin} -a {target}",
+        "vars": [
+          {
+            "key": "target",
+            "label": "Target IP",
+            "default": "192.168.1.1"
+          }
+        ]
+      }
+    ]
+  },
+  "naabu": {
+    "workflows": [
+      {
+        "label": "Port scan host",
+        "template": "{bin} -host {target} -p -",
+        "vars": [
+          {
+            "key": "target",
+            "label": "Target IP",
+            "default": "192.168.1.1"
+          }
+        ]
+      }
+    ]
+  },
+  "httpx": {
+    "workflows": [
+      {
+        "label": "Probe URLs from file",
+        "template": "{bin} -l {file}",
+        "vars": [
+          {
+            "key": "file",
+            "label": "URL list file",
+            "default": "urls.txt"
+          }
+        ]
+      }
+    ]
+  },
+  "theharvester": {
+    "workflows": [
+      {
+        "label": "OSINT on domain",
+        "template": "{bin} -d {domain} -b all",
+        "vars": [
+          {
+            "key": "domain",
+            "label": "Domain",
+            "default": "example.com"
+          }
+        ]
+      }
+    ]
+  },
+  "searchsploit": {
+    "workflows": [
+      {
+        "label": "Search exploit DB",
+        "template": "{bin} {term}",
+        "vars": [
+          {
+            "key": "term",
+            "label": "Search term",
+            "default": "apache"
+          }
+        ]
+      }
+    ]
+  },
+  "crackmapexec": {
+    "workflows": [
+      {
+        "label": "SMB hosts in subnet",
+        "template": "{bin} smb {subnet}",
+        "vars": [
+          {
+            "key": "subnet",
+            "label": "Subnet CIDR",
+            "default": "192.168.1.0/24"
+          }
+        ]
+      }
+    ]
+  },
+  "netexec": {
+    "workflows": [
+      {
+        "label": "SMB hosts in subnet",
+        "template": "{bin} smb {subnet}",
+        "vars": [
+          {
+            "key": "subnet",
+            "label": "Subnet CIDR",
+            "default": "192.168.1.0/24"
+          }
+        ]
+      }
+    ]
+  },
+  "proxychains": {
+    "workflows": [
+      {
+        "label": "Run command via proxychains",
+        "template": "{bin} {cmd}",
+        "vars": [
+          {
+            "key": "cmd",
+            "label": "Command to wrap",
+            "default": "nmap -sn 10.0.0.1"
+          }
+        ]
+      }
+    ]
+  },
+  "mitmproxy": {
+    "workflows": [
+      {
+        "label": "Start interactive proxy",
+        "template": "{bin}",
+        "vars": []
+      }
+    ]
+  },
+  "responder": {
+    "workflows": [
+      {
+        "label": "Run Responder on interface",
+        "template": "sudo {bin} -I {iface} -wd",
+        "vars": [
+          {
+            "key": "iface",
+            "label": "Interface",
+            "default": "eth0"
+          }
+        ]
+      }
+    ]
+  }
+}
