@@ -26,6 +26,9 @@ TUI_TOOL_IDS = frozenset(
 # Custom helpers override the generic / TUI engines.
 HELPER_SCRIPTS: dict[str, str] = {
     "aircrack-ng": "aircrack_ng.py",
+    "nmap": "nmap_helper.py",
+    "amass": "amass_helper.py",
+    "arjun": "arjun_helper.py",
 }
 
 

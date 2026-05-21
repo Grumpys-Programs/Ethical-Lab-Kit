@@ -25,3 +25,12 @@ tools_custom.json
 
 # Install logs (if you add temp files later)
 *.log
+
+# Debian package build output
+debian/.debhelper/
+debian/debhelper-build-stamp
+debian/files
+debian/*.substvars
+debian/*.debhelper.log
+../ethical-lab-kit_*
+../ethical-lab-kit-dbgsym_*

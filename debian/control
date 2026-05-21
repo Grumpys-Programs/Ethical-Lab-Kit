@@ -1,0 +1,26 @@
+Source: ethical-lab-kit
+Section: utils
+Priority: optional
+Maintainer: Grumpys Programs <https://github.com/Grumpys-Programs>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://github.com/Grumpys-Programs/Ethical-Lab-Kit
+Vcs-Browser: https://github.com/Grumpys-Programs/Ethical-Lab-Kit
+Vcs-Git: https://github.com/Grumpys-Programs/Ethical-Lab-Kit.git
+
+Package: ethical-lab-kit
+Architecture: all
+Depends: ${misc:Depends},
+         python3:any,
+         python3-tk,
+Recommends: sudo,
+            git,
+            xterm | gnome-terminal | konsole | xfce4-terminal,
+Description: ethical pentest tool installer and learning course (GUI)
+ Ethical Lab Kit installs security learning tools via apt, pip, and git,
+ then guides beginners through lessons, labs, and per-tool command helpers.
+ .
+ Launch from the application menu or run: ethical-lab-kit
+ .
+ Only use on systems and networks you own or have written permission to test.

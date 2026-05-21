@@ -52,12 +52,12 @@
       "learning_paths": "Suggested order of tools for self-study outside the course.",
       "installed_tools": "Toggle the Tools list to show only tools already on your system.",
       "beginner_mode": "Hides advanced tools (exploits, Wi‑Fi attacks) until you turn this off.",
-      "install_selected": "Install the highlighted tools in the list.",
+      "install_selected": "Install the checked tools in the list.",
       "launch": "Open the guided helper or app for one installed tool.",
       "continue_learning": "Jump to your next unfinished lesson in the course.",
       "mark_complete": "Save lesson progress and update module percentage."
     },
-    "tools_detail_placeholder": "Select a tool on the left.\n\nYou will see:\n  • What the tool does (beginner notes when available)\n  • Whether it is installed\n  • How to install it on your system\n\nTip: Turn on Beginner mode if the full list feels overwhelming.",
+    "tools_detail_placeholder": "Click a tool name to see details. Use the checkbox to mark tools for install.\n\nYou will see:\n  • What the tool does (beginner notes when available)\n  • Whether it is installed\n  • How to install it on your system\n\nTip: Turn on Beginner mode if the full list feels overwhelming.",
     "learn_intro": "1) Select a module (left) → 2) Select a lesson → 3) Read and use the buttons under the text → 4) Mark complete → 5) Take the module quiz."
   },
   "learning_paths": [
@@ -111,10 +111,19 @@
       "title": "Find your router",
       "steps": [
         "Open the nmap command helper (Launch tool).",
-        "Choose 'Ping sweep' and use your home network, e.g. 192.168.1.0/24 (adjust if your LAN differs).",
+        "Try 'Scan this machine only' first, then 'Ping sweep (-sn)' with your home network, e.g. 192.168.1.0/24.",
         "Run the command. You should see a list of hosts that replied."
       ],
       "success": "At least one host appears (often your router at .1)."
+    },
+    "arjun": {
+      "title": "Find hidden parameters",
+      "steps": [
+        "Launch the Arjun helper from the Tools tab.",
+        "Choose Local lab URL and use http://127.0.0.1/ or your DVWA/Juice Shop URL.",
+        "Run the scan and note any discovered parameter names in the output."
+      ],
+      "success": "Arjun finishes and reports parameter names (or a clear 'no parameters' message)."
     },
     "whatweb": {
       "title": "Fingerprint a site you own",
@@ -160,6 +169,24 @@
         "Use lab hashes only."
       ],
       "success": "Hashcat starts and reports hash mode or status."
+    },
+    "amass": {
+      "title": "Subdomain discovery lab",
+      "steps": [
+        "Launch the Amass helper from the Tools tab.",
+        "Choose Guided lab: enum then subs and use a domain you own.",
+        "Run step 1 (enum), wait until it finishes, then run step 2 (subs -show)."
+      ],
+      "success": "subs -show lists subdomains discovered during your enum run."
+    },
+    "aircrack-ng": {
+      "title": "Explore the suite helper",
+      "steps": [
+        "Launch Aircrack-ng from the Tools tab (your own lab AP only).",
+        "Read the learning tip, then pick Browse every suite tool.",
+        "Open airmon-ng → Show --help and confirm the command builds correctly."
+      ],
+      "success": "Helper shows suite tools and prints a valid airmon-ng --help command."
     }
   },
   "tool_tips": {
@@ -175,6 +202,13 @@
       "when": "When you need to scan many IPs quickly (authorized ranges only).",
       "prerequisites": ["Understand nmap basics first"]
     },
+    "amass": {
+      "what": "Discovers subdomains and related assets using DNS and OSINT data sources.",
+      "when": "Mapping external attack surface for domains you own or are authorized to test.",
+      "helper_tip": "Lab flow: amass enum -d yourdomain.com, wait for it to finish, then amass subs -show -d yourdomain.com. Use the helper's guided 2-step lab. Authorized domains only.",
+      "prerequisites": ["A domain you are allowed to enumerate", "Patience — scans can take minutes"],
+      "fydeos": "Works in Linux container; API keys in ~/.config/amass/ improve results if you add them later."
+    },
     "sqlmap": {
       "what": "Automates detection and exploitation of SQL injection flaws.",
       "when": "Testing web apps in a lab where SQLi is intentionally present.",
@@ -189,7 +223,15 @@
       "what": "Suite for Wi‑Fi monitoring, capture, and cracking WPA handshakes.",
       "when": "Only on your own access point or written authorization.",
       "prerequisites": ["Compatible wireless adapter", "Monitor mode"],
+      "helper_tip": "Use the suite helper: enable monitor mode → airodump capture → optional deauth → aircrack-ng with a wordlist. Lab AP you own only.",
       "fydeos": "Wi‑Fi monitor mode usually does NOT work inside FydeOS/Crostini — use a Kali USB boot or external adapter on a full Linux install."
+    },
+    "arjun": {
+      "what": "Discovers hidden HTTP GET/POST parameters on a web application.",
+      "when": "Before deeper web testing — find query/body params you did not know about.",
+      "helper_tip": "Start with Local lab URL on http://127.0.0.1/ or your lab app. Use --stable if the target is slow. Authorized targets only.",
+      "prerequisites": ["A web app you may test", "The app should be running when you scan"],
+      "fydeos": "Works in the Linux container against localhost and lab VMs on your machine."
     },
     "hydra": {
       "what": "Online password guessing against services (SSH, FTP, web forms, etc.).",
@@ -238,6 +280,40 @@
     }
   },
   "workflow_meta": {
+    "arjun": {
+      "Local lab scan": {
+        "explain": "Sends GET requests to discover which parameter names the server accepts.",
+        "expect": "A list of valid parameters, or a message that none were found.",
+        "requires": ["A URL you own (e.g. http://127.0.0.1/) with the web app running"]
+      },
+      "Basic GET scan": {
+        "explain": "Standard Arjun scan using GET requests and the built-in wordlist.",
+        "expect": "Parameter names printed to the terminal.",
+        "requires": ["Written permission to test the target URL"]
+      },
+      "Passive discovery": {
+        "explain": "Pulls parameter names from public archives instead of brute-forcing the live site.",
+        "expect": "Candidate parameter names from passive sources.",
+        "requires": ["Authorized target URL"]
+      }
+    },
+    "amass": {
+      "Basic subdomain enum": {
+        "explain": "Runs Amass enum against one root domain using default data sources and DNS validation.",
+        "expect": "Subdomain names and mapping lines appear as Amass discovers assets.",
+        "requires": ["A domain you own or have written authorization to test"]
+      },
+      "Passive enum": {
+        "explain": "Uses only passive OSINT sources — no active probing of the target.",
+        "expect": "Subdomains from certificates, APIs, and archives; slower but quieter.",
+        "requires": ["Authorized target domain only"]
+      },
+      "View subs results": {
+        "explain": "Shows subdomains Amass already discovered for a domain (run enum first).",
+        "expect": "Subdomain names or a summary from a previous enumeration.",
+        "requires": ["A prior enum run for the same domain"]
+      }
+    },
     "nmap": {
       "Ping sweep (discover hosts)": {
         "explain": "Sends ping probes to find which addresses on the network are alive.",

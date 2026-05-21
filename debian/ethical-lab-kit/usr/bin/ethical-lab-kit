@@ -1,0 +1,9 @@
+#!/bin/sh
+# Launcher for packaged Ethical Lab Kit (Debian / Ubuntu / Kali).
+ELK_DIR=/usr/share/ethical-lab-kit
+if [ ! -f "$ELK_DIR/pentest_installer.py" ]; then
+	echo "ethical-lab-kit: missing $ELK_DIR/pentest_installer.py" >&2
+	exit 1
+fi
+cd "$ELK_DIR" || exit 1
+exec python3 "$ELK_DIR/pentest_installer.py" "$@"

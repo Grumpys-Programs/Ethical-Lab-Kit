@@ -1,0 +1,5 @@
+ethical-lab-kit (1.0.0-1) unstable; urgency=medium
+
+  * Initial Debian package release.
+
+ -- Grumpys Programs <https://github.com/Grumpys-Programs>  Mon, 18 May 2026 12:00:00 +0000

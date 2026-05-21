@@ -199,8 +199,8 @@ _INSTALL_HINTS: list[tuple[re.Pattern[str], str]] = [
     ),
     (
         re.compile(r"externally-managed-environment|PEP 668", re.I),
-        "Python on this system blocks system-wide pip installs. The installer will try apt "
-        "python3-* packages or pip --user when possible.",
+        "Python on this system blocks normal pip installs (PEP 668). The installer will "
+        "retry with pipx or an apt package when available.",
     ),
     (
         re.compile(r"command not found|not found", re.I),

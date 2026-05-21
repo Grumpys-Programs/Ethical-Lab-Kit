@@ -1,0 +1,29 @@
+{
+  "tools": [
+    {
+      "id": "my-custom-tool",
+      "name": "My Custom Tool",
+      "category": "Extra / GitHub Only",
+      "description": "Example entry — copy to tools_custom.json or merge with --add-custom",
+      "interface": "cli",
+      "bins": ["my-custom-tool"],
+      "helper_workflows": {
+        "workflows": [
+          {
+            "label": "Example scan",
+            "template": "{bin} --target {host}",
+            "vars": [{"key": "host", "label": "Target host", "default": "127.0.0.1"}]
+          }
+        ]
+      },
+      "methods": {
+        "git": {
+          "url": "https://github.com/example/tool.git",
+          "dest": "my-custom-tool",
+          "link_bin": "tool.py",
+          "bin_name": "my-custom-tool"
+        }
+      }
+    }
+  ]
+}

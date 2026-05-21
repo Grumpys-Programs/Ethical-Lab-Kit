@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Ethical Lab Kit
+GenericName=Pentest learning installer
+Comment=Install security tools and follow guided ethical hacking lessons
+Exec=ethical-lab-kit
+Icon=utilities-terminal
+Terminal=false
+Categories=Education;Security;System;
+Keywords=pentest;security;ethical;hacking;learning;kali;nmap;
+StartupNotify=true

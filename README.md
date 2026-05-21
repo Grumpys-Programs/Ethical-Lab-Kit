@@ -72,6 +72,23 @@ Remember where you put it. Examples:
 
 You do **not** need GitHub or `git` unless someone teaching you asks for it.
 
+### Install from a .deb package (Debian / Ubuntu / Kali)
+
+If you have a file like `ethical-lab-kit_1.0.0-1_all.deb`, open a terminal in the folder that contains it:
+
+```bash
+sudo dpkg -i ethical-lab-kit_1.0.0-1_all.deb
+sudo apt-get install -f -y
+```
+
+Or run `./install-deb.sh` from the project (see [PACKAGING_DEB.md](PACKAGING_DEB.md)).
+
+If `sudo apt install ./file.deb` says **Unsupported file**, use `dpkg -i` instead — that is normal on some Linux setups.
+
+Then open **Ethical Lab Kit** from your application menu, or run `ethical-lab-kit` in a terminal.
+
+To **build** the `.deb` yourself from source, see [PACKAGING_DEB.md](PACKAGING_DEB.md).
+
 ---
 
 ## Part 1 — Open a terminal

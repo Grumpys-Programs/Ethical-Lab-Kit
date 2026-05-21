@@ -25,6 +25,11 @@
       "bins": [
         "nmap"
       ],
+      "launch": {
+        "mode": "helper",
+        "helper": "nmap",
+        "terminal": true
+      },
       "methods": {
         "apt": "nmap",
         "pacman": "nmap",
@@ -55,11 +60,24 @@
       "bins": [
         "amass"
       ],
+      "launch": {
+        "mode": "helper",
+        "helper": "amass",
+        "terminal": true
+      },
       "methods": {
         "apt": "amass",
         "pacman": "amass",
+        "dnf": "amass",
+        "script": {
+          "deps_apt": ["curl", "ca-certificates", "tar"],
+          "needs_root": false,
+          "shell": "VER=v5.1.1; ARCH=$(uname -m); case \"$ARCH\" in x86_64|amd64) A=amd64 ;; aarch64|arm64) A=arm64 ;; armv7l|armhf) A=armv7 ;; i686|i386) A=386 ;; *) echo \"Unsupported CPU: $ARCH\" >&2; exit 1 ;; esac; URL=\"https://github.com/owasp-amass/amass/releases/download/${VER}/amass_linux_${A}.tar.gz\"; DEST=\"${HOME}/.local/bin\"; mkdir -p \"$DEST\"; TMP=$(mktemp -d); trap 'rm -rf \"$TMP\"' EXIT; curl -fsSL \"$URL\" -o \"$TMP/amass.tgz\"; tar -xzf \"$TMP/amass.tgz\" -C \"$TMP\"; install -m 755 \"$TMP/amass_linux_${A}/amass\" \"$DEST/amass\"; command -v amass",
+          "verify_paths": ["~/.local/bin/amass"]
+        },
         "go": "github.com/owasp-amass/amass/v4/...@master"
       },
+      "bin_paths": ["~/.local/bin/amass"],
       "skill": "intermediate"
     },
     {
@@ -502,7 +520,15 @@
       "bins": [
         "arjun"
       ],
+      "launch": {
+        "mode": "helper",
+        "helper": "arjun",
+        "terminal": true
+      },
       "methods": {
+        "apt": "arjun",
+        "pacman": "arjun",
+        "pipx": "arjun",
         "pip": "arjun"
       },
       "skill": "intermediate"
@@ -530,8 +556,11 @@
       "category": "Wireless Attacks",
       "description": "Wi-Fi security auditing suite (airmon, airodump, aireplay, crack)",
       "bins": [
+        "airmon-ng",
+        "airodump-ng",
+        "aireplay-ng",
         "aircrack-ng",
-        "airodump-ng"
+        "airdecap-ng"
       ],
       "launch": {
         "mode": "helper",

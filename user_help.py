@@ -84,7 +84,12 @@ def tools_list_hint(*, installed_only: bool, beginner: bool, count: int) -> str:
                 "or clear the search box."
             )
         return "No tools match — clear search or pick category “All”."
-    parts = ["✓ = installed", "Click a row to see details", "Double-click to launch"]
+    parts = [
+        "✓ = installed",
+        "Click a name for details",
+        "Check box to install",
+        "Double-click name to launch",
+    ]
     if installed_only:
         parts.insert(0, "Showing installed tools only")
     if beginner:

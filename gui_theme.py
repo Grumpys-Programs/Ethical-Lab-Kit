@@ -91,6 +91,51 @@ def configure_root_window(win: Any, *, title: str | None = None) -> None:
         win.title(title)
 
 
+def maximize_window(win: Any) -> bool:
+    """Maximize the window, or size it to the screen if the WM has no zoomed state."""
+    win.update_idletasks()
+    for attempt in (
+        lambda: win.state("zoomed"),
+        lambda: win.wm_attributes("-zoomed", True),
+        lambda: win.attributes("-zoomed", True),
+    ):
+        try:
+            attempt()
+            return True
+        except Exception:
+            continue
+    sw = win.winfo_screenwidth()
+    sh = win.winfo_screenheight()
+    margin_y = 36 if sh > 600 else 0
+    w = max(sw, 800)
+    h = max(sh - margin_y, 560)
+    win.geometry(f"{w}x{h}+0+0")
+    return False
+
+
+def apply_startup_window(
+    win: Any,
+    *,
+    min_width: int = 900,
+    min_height: int = 560,
+    maximize: bool = True,
+) -> None:
+    """Size the main window to the display so headers and panes are not clipped."""
+    win.minsize(min_width, min_height)
+    if maximize:
+        win.after(100, lambda: maximize_window(win))
+
+    def toggle_fullscreen(_event: object | None = None) -> str:
+        try:
+            on = bool(win.attributes("-fullscreen"))
+            win.attributes("-fullscreen", not on)
+        except Exception:
+            maximize_window(win)
+        return "break"
+
+    win.bind("<F11>", toggle_fullscreen)
+
+
 def add_accent_strip(parent: Any, tk: Any, *, height: int = 3) -> Any:
     bar = tk.Frame(parent, bg=ACCENT, height=height, highlightthickness=0)
     bar.pack(fill=tk.X)

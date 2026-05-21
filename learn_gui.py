@@ -147,7 +147,7 @@ class LearnPanel:
 
         # Modules
         self._mod_frame = ttk.Frame(self._learn_paned, style="Panel.TFrame", padding=4)
-        self._learn_paned.add(self._mod_frame, minsize=260, width=280, stretch="never")
+        self._learn_paned.add(self._mod_frame, minsize=200, width=240, stretch="never")
         ttk.Label(self._mod_frame, text="Modules").pack(anchor=tk.W)
         mod_box = ttk.Frame(self._mod_frame)
         mod_box.pack(fill=tk.BOTH, expand=True, pady=4)
@@ -172,7 +172,7 @@ class LearnPanel:
 
         # Lessons
         self._les_frame = ttk.Frame(self._learn_paned, style="Panel.TFrame", padding=4)
-        self._learn_paned.add(self._les_frame, minsize=240, width=260, stretch="never")
+        self._learn_paned.add(self._les_frame, minsize=180, width=220, stretch="never")
         ttk.Label(self._les_frame, text="Lessons").pack(anchor=tk.W)
         les_box = ttk.Frame(self._les_frame)
         les_box.pack(fill=tk.BOTH, expand=True, pady=4)
@@ -197,7 +197,7 @@ class LearnPanel:
 
         # Content
         content_frame = ttk.Frame(self._learn_paned, style="Panel.TFrame", padding=4)
-        self._learn_paned.add(content_frame, minsize=400, stretch="always")
+        self._learn_paned.add(content_frame, minsize=320, stretch="always")
         ttk.Label(content_frame, text="Lesson").pack(anchor=tk.W)
         self.lesson_title_var = tk.StringVar(value="Select a lesson")
         ttk.Label(
@@ -215,8 +215,9 @@ class LearnPanel:
             wraplength=520,
         ).pack(anchor=tk.W, pady=(0, 6))
 
-        text_frame = ttk.Frame(content_frame)
-        text_frame.pack(fill=tk.BOTH, expand=True)
+        self.text_frame = ttk.Frame(content_frame)
+        self.text_frame.pack(fill=tk.BOTH, expand=True)
+        text_frame = self.text_frame
         yscroll = ttk.Scrollbar(text_frame, orient=tk.VERTICAL)
         self.lesson_text = tk.Text(text_frame, wrap=tk.WORD, yscrollcommand=yscroll.set)
         gui_theme.style_text_widget(self.lesson_text)
@@ -230,8 +231,9 @@ class LearnPanel:
         )
         self._checklist_vars: list[Any] = []
 
-        btn_row = ttk.Frame(content_frame)
-        btn_row.pack(fill=tk.X, pady=(8, 0))
+        self.btn_row = ttk.Frame(content_frame)
+        self.btn_row.pack(fill=tk.X, pady=(8, 0))
+        btn_row = self.btn_row
         self.btn_complete = ttk.Button(
             btn_row,
             text="Mark complete",
@@ -447,7 +449,9 @@ class LearnPanel:
                 variable=var,
                 command=_toggle,
             ).pack(anchor=self.tk.W, pady=2)
-        self.checklist_frame.pack(fill=self.tk.X, pady=(6, 0), before=self.btn_row)
+        self.checklist_frame.pack(
+            fill=self.tk.X, pady=(6, 0), after=self.text_frame, before=self.btn_row
+        )
 
     def _update_lesson_status(self, done: bool, checklist_items: list[str]) -> None:
         if done:

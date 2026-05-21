@@ -1,0 +1,136 @@
+{
+  "metasploit": {
+    "description": "Build Metasploit commands or open msfconsole.",
+    "console_hint": "You will enter the full msfconsole (msf6) prompt.",
+    "workflows": [
+      {
+        "label": "Search Exploit-DB (one-shot)",
+        "template": "{bin} -q -x \"search {term}; exit\"",
+        "vars": [{"key": "term", "label": "Search term", "default": "apache"}]
+      },
+      {
+        "label": "Auxiliary TCP port scan",
+        "template": "{bin} -q -x \"use auxiliary/scanner/portscan/tcp; set RHOSTS {target}; set PORTS {ports}; run; exit\"",
+        "vars": [
+          {"key": "target", "label": "Target IP", "default": "192.168.1.1"},
+          {"key": "ports", "label": "Ports", "default": "1-1000"}
+        ]
+      },
+      {
+        "label": "Show version",
+        "template": "{bin} -q -x \"version; exit\"",
+        "vars": []
+      }
+    ],
+    "hints": [
+      {"label": "Inside msfconsole: search exploits", "lines": ["search type:exploit {term}", "info", "use exploit/..."]},
+      {"label": "Inside msfconsole: set target and run", "lines": ["set RHOSTS 192.168.1.1", "set LHOST your-ip", "run"]}
+    ]
+  },
+  "sqlmap": {
+    "description": "Run common SQLMap scans or open interactive sqlmap.",
+    "console_hint": "Opens sqlmap without arguments (interactive wizard).",
+    "workflows": [
+      {
+        "label": "Test URL for SQL injection",
+        "template": "{bin} -u {url} --batch",
+        "vars": [{"key": "url", "label": "URL with parameter", "default": "http://target/page?id=1"}]
+      },
+      {
+        "label": "Enumerate databases",
+        "template": "{bin} -u {url} --dbs --batch",
+        "vars": [{"key": "url", "label": "URL", "default": "http://target/page?id=1"}]
+      },
+      {
+        "label": "Dump tables from DB",
+        "template": "{bin} -u {url} -D {db} --tables --batch",
+        "vars": [
+          {"key": "url", "label": "URL", "default": "http://target/page?id=1"},
+          {"key": "db", "label": "Database name", "default": "information_schema"}
+        ]
+      }
+    ],
+    "hints": [
+      {"label": "Useful flags", "lines": ["--batch (never ask)", "--level=3 --risk=2", "--os-shell (if injectable)"]}
+    ]
+  },
+  "recon-ng": {
+    "description": "Recon-ng is module-based; start the console or try a workspace command.",
+    "console_hint": "Opens recon-ng interactive shell ([recon-ng][default]).",
+    "workflows": [
+      {
+        "label": "Show recon-ng help",
+        "template": "{bin} -h",
+        "vars": []
+      }
+    ],
+    "hints": [
+      {"label": "First steps in recon-ng", "lines": ["workspaces create mytarget", "workspaces select mytarget", "modules search github", "modules load recon/domains-hosts/hackertarget", "options set SOURCE example.com", "run"]},
+      {"label": "List modules", "lines": ["modules search", "show modules", "back"]}
+    ]
+  },
+  "commix": {
+    "description": "Command injection testing with Commix.",
+    "console_hint": "Opens Commix interactive mode.",
+    "workflows": [
+      {
+        "label": "Test URL (OS command injection)",
+        "template": "{bin} -u {url} --batch",
+        "vars": [{"key": "url", "label": "Vulnerable URL", "default": "http://target/cmd.php?cmd=INJECT"}]
+      },
+      {
+        "label": "POST data test",
+        "template": "{bin} -u {url} --data=\"{data}\" --batch",
+        "vars": [
+          {"key": "url", "label": "POST URL", "default": "http://target/login.php"},
+          {"key": "data", "label": "POST body", "default": "user=test&pass=test"}
+        ]
+      }
+    ],
+    "hints": [
+      {"label": "Inside Commix", "lines": ["os-cmd", "reverse_tcp", "help"]}
+    ]
+  },
+  "set": {
+    "description": "Social-Engineer Toolkit — menu-driven attacks.",
+    "console_hint": "Opens setoolkit main menu (run as root for some options).",
+    "workflows": [
+      {
+        "label": "Launch SET (may need sudo)",
+        "template": "sudo {bin}",
+        "vars": []
+      }
+    ],
+    "hints": [
+      {"label": "SET menu paths", "lines": ["1) Social-Engineering Attacks", "2) Penetration Testing", "9) Powershell Attack Vector"]},
+      {"label": "Spear-phishing", "lines": ["1 -> 2 -> Website Attack Vectors", "Follow prompts for clone site / payload"]}
+    ]
+  },
+  "evil-winrm": {
+    "description": "WinRM shells for post-exploitation.",
+    "console_hint": "Opens evil-winrm interactive shell when run without args.",
+    "workflows": [
+      {
+        "label": "Connect with password",
+        "template": "{bin} -i {ip} -u {user} -p {password}",
+        "vars": [
+          {"key": "ip", "label": "Target IP", "default": "192.168.1.10"},
+          {"key": "user", "label": "Username", "default": "Administrator"},
+          {"key": "password", "label": "Password", "default": ""}
+        ]
+      },
+      {
+        "label": "Connect with password hash",
+        "template": "{bin} -i {ip} -u {user} -H {hash}",
+        "vars": [
+          {"key": "ip", "label": "Target IP", "default": "192.168.1.10"},
+          {"key": "user", "label": "Username", "default": "Administrator"},
+          {"key": "hash", "label": "NTLM hash", "default": ""}
+        ]
+      }
+    ],
+    "hints": [
+      {"label": "Inside evil-winrm", "lines": ["upload local.txt C:\\\\temp\\\\", "download C:\\\\file.txt .", "Bypass-4MSI"]}
+    ]
+  }
+}
